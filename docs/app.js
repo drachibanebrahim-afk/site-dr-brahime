@@ -107,13 +107,7 @@ function faq(){return `<section class="soft split"><div>${tag(T(pages.visite))}<
 ].map(([q,a],i)=>'<details><summary>'+T(q)+'</summary><p>'+T(a)+'</p>'+(i===0?urgentContact():'')+'</details>').join('')}</div></section>`}
 function intro(title,desc){return '<section class="intro">'+tag(nameDr())+'<h1>'+T(title)+'</h1><p>'+T(desc)+'</p></section>'}
 function patientFeedback(){
- const quotes=[
- ['fr','Le travail a été fait avec sérieux et le résultat correspond à mes attentes.'],
- ['ar','مرّ العلاج بشكل جيد وأنا راضٍ عن النتيجة.']
- ]
- return `<section id="avis" class="patientFeedback">${tag(T('Avis Google|تقييمات Google|Google reviews'))}<h2>${T('Ce que disent nos patients|ماذا يقول مرضانا؟|What our patients say')}</h2>
- <div class="feedbackGrid">${[...quotes,['','']].map(([language,quote],i)=>`<article><div class="ratingHead"><img width="36" height="36" loading="lazy" alt="" src="review-${'abc'[i]}.png"><span role="img" aria-label="${T('5 étoiles sur 5|٥ نجوم من ٥|5 out of 5 stars')}">★★★★★</span></div>${quote?`<p lang="${language}" dir="${language==='ar'?'rtl':'ltr'}">${quote}</p><small>${T('Extrait d’un avis Google|مقتطف من تقييم على Google|Excerpt from a Google review')}</small>`:`<p>${T('Note Google|تقييم Google|Google rating')}</p><small>${T('Note sans commentaire|تقييم بدون تعليق|Rating without a comment')}</small>`}</article>`).join('')}</div>
- <a class="link" href="${maps}" target="_blank" rel="noopener noreferrer">${T('Lire les avis complets sur Google Maps|قراءة التقييمات كاملة على خرائط Google|Read the full reviews on Google Maps')}${I('arrow-up-right')}</a></section>`
+ return `<section id="avis" class="patientFeedback">${tag(T('Avis Google|تقييمات Google|Google reviews'))}<h2>${T('Ce que disent nos patients|ماذا يقول مرضانا؟|What our patients say')}</h2><p>${T('Retrouvez les avis publiés sur la fiche Google du cabinet.|يمكنك قراءة التقييمات المنشورة على صفحة العيادة في Google.|Read the reviews published on the clinic’s Google listing.')}</p><a class="link" href="${maps}" target="_blank" rel="noopener noreferrer">${T('Lire les avis sur Google|قراءة التقييمات على Google|Read reviews on Google')}${I('arrow-up-right')}</a></section>`
 }
 let coverTimer
 function initCover(){
