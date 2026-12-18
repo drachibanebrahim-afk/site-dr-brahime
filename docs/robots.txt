@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://centredentaireachibane.com/sitemap.xml

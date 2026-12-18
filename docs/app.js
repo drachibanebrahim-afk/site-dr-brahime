@@ -161,7 +161,7 @@ function initCover(){
 }
 function render(){
 let r=route();document.documentElement.lang=languageCodes[lang];document.documentElement.dir=lang===1?'rtl':'ltr'
-document.title=T(pages[r])+' · '+nameDr()+' · '+city()
+document.title=r==='accueil'?T('Dentiste à Oulfa, Casablanca – Dr Brahim Achibane|طبيب أسنان بالألفة، الدار البيضاء – د. إبراهيم أشبان|Dentist in Oulfa, Casablanca – Dr Brahim Achibane'):T(pages[r])+' · '+nameDr()+' · '+city()
 $('header').innerHTML=brand()+'<nav>'+Object.keys(pages).map(k=>'<a class="'+(k===r?'current':'')+'" href="#'+k+'">'+T(pages[k])+'</a>').join('')+'</nav><div class="flex"><select aria-label="Langue / اللغة / Language" class="lang" dir="ltr"><option lang="fr" value="fr">FR</option><option lang="ar" value="ar">العربية</option><option lang="en" value="en">EN</option></select><div class="headerCta">'+booking()+'</div><button class="menu round" aria-expanded="false" aria-label="Menu" onclick="this.setAttribute(\'aria-expanded\',document.querySelector(\'nav\').classList.toggle(\'open\'))">'+I('menu')+'</button></div>'
 const picker=$('.lang')
 picker.value=languageCodes[lang]
