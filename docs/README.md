@@ -1,27 +1,10 @@
-# Centre Dentaire Dr Brahim Achibane
-
-Site statique en français, arabe et anglais. Le fichier index.html se place à la racine du dépôt avec app.js, style.css, les images, les polices et licenses.txt. Aucun serveur applicatif ni compilation ne sont nécessaires.
-
-## Vérifier en local
-
-Depuis ce dossier, lancer `python -m http.server 8080` puis ouvrir http://localhost:8080/. Sous Windows, la commande `py -m http.server 8080` convient aussi.
-
-## Déployer avec GitHub Pages
-
-1. Créer un dépôt GitHub vide nommé site-dr-brahime. Garder les sources privées pendant la validation.
-2. Copier tout le contenu de ce dossier à la racine de la branche main. Si vous avez téléchargé le ZIP, décompresser d’abord son contenu. Vérifier que index.html est visible à la racine du dépôt.
-3. Après validation de la diffusion et des autorisations sur les visuels, ouvrir Settings → Pages → Build and deployment. Sélectionner Deploy from a branch, puis main et / (root). Enregistrer avec Save. La disponibilité de Pages pour un dépôt privé dépend de l’offre GitHub. Vérifier la visibilité du site publié indépendamment de celle du dépôt.
-4. Consulter le suivi de publication dans Actions, puis ouvrir l’adresse indiquée dans Settings → Pages.
-5. Vérifier sur ordinateur et téléphone les trois langues, les neuf soins, les appels, la carte, les liens Instagram et les demandes de rendez-vous.
-
+# Centre Dentaire Dr Brahim Achibane — Phase 1
+Version de prévisualisation. Décompresser puis ouvrir index.html. Sélectionner une prestation ou changer de langue. Les liens de contact utilisent les coordonnées réelles. Ne pas envoyer de message de test.
+## Audit et corrections
+La version en ligne lors de l’audit regroupait les douze soins sous #soins et déclarait une seule adresse au sitemap. Le choix de langue dépendait du navigateur. Les nouvelles pages sont accessibles directement par des liens HTML sur chaque accueil. Le sélecteur #soins reste disponible pour la fiche Google.
+Le sitemap inclut 3 accueils et 36 fiches. Chaque fichier contient le texte avant exécution de JavaScript, un titre, une description, une URL canonique et les liens réciproques fr, ar, en et x-default. Les données Service renvoient au cabinet Dentist. Les autres rubriques restent des vues internes. Les questions proposées sont à discuter avec le praticien.
+## Avant diffusion
+Faire relire les contenus par le praticien. Vérifier les droits sur les images et les avis existants. Après validation, publier le contenu du dossier docs dans docs sur la branche main, en conservant CNAME, .nojekyll et la balise Search Console. Le domaine du site public est déjà référencé dans les métadonnées. Ne pas héberger ce brouillon sur une seconde adresse publique indexable.
+Vérifier ensuite le sitemap et inspecter les pages en ligne dans Search Console. Suivre impressions, clics et requêtes par langue sur 28 jours. Les tests locaux ne garantissent ni indexation ni positionnement.
 ## Maintenance
-
-- app.js contient les textes, coordonnées, horaires, prestations et liens.
-- style.css contient la présentation et les adaptations aux écrans.
-- Les rendez-vous sont des demandes par WhatsApp ou e-mail. Le cabinet confirme les créneaux.
-- Les avis et leurs vignettes sont statiques. Avant publication, vérifier que les auteurs acceptent la réutilisation de leurs photos et commentaires.
-- Pour publier une correction, modifier les fichiers sur main et adapter les paramètres de version des ressources dans index.html.
-- Cet export est indépendant du site privé. Les modifications futures ne sont pas synchronisées automatiquement.
-
-[Documentation GitHub Pages](https://docs.github.com/fr/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
-
+Les textes sont présents dans app.js et dans le HTML initial. Synchroniser les deux lors de futures corrections. Conserver les fichiers dans le même dossier.
