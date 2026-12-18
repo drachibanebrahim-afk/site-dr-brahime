@@ -106,8 +106,34 @@ function faq(){return `<section class="soft split"><div>${tag(T(pages.visite))}<
 ['Comment déplacer mon rendez-vous ?|كيف أغيّر موعدي؟|How do I reschedule?','Appelez le cabinet ou écrivez sur WhatsApp en indiquant la date initiale et vos nouvelles disponibilités.|اتصل بالمركز أو أرسل التاريخ السابق والمواعيد المناسبة لك عبر واتساب.|Call or send your original date and new availability on WhatsApp.']
 ].map(([q,a],i)=>'<details><summary>'+T(q)+'</summary><p>'+T(a)+'</p>'+(i===0?urgentContact():'')+'</details>').join('')}</div></section>`}
 function intro(title,desc){return '<section class="intro">'+tag(nameDr())+'<h1>'+T(title)+'</h1><p>'+T(desc)+'</p></section>'}
+let reviewTimer
 function patientFeedback(){
- return `<section id="avis" class="patientFeedback">${tag(T('Avis Google|تقييمات Google|Google reviews'))}<h2>${T('Ce que disent nos patients|ماذا يقول مرضانا؟|What our patients say')}</h2><p>${T('Retrouvez les avis publiés sur la fiche Google du cabinet.|يمكنك قراءة التقييمات المنشورة على صفحة العيادة في Google.|Read the reviews published on the clinic’s Google listing.')}</p><a class="link" href="${maps}" target="_blank" rel="noopener noreferrer">${T('Lire les avis sur Google|قراءة التقييمات على Google|Read reviews on Google')}${I('arrow-up-right')}</a></section>`
+ const quotes=[['fr','Le travail a été fait avec sérieux et le résultat correspond à mes attentes.'],['ar','مرّ العلاج بشكل جيد وأنا راضٍ عن النتيجة. أنصح به لمن يبحث عن طبيب أسنان.'],[languageCodes[lang],'']]
+ return `<section id="avis" class="voices"><h2>${T('Ce que disent nos patients|ماذا يقول مرضانا؟|What our patients say')}</h2><p>${T('Votre confiance est notre plus belle récompense.|ثقتكم هي أجمل مكافأة لنا.|Your trust is our greatest reward.')}</p>
+ <div class="vCards">${quotes.map(([language,q])=>`<article><div><span role="img" aria-label="${T('5 étoiles sur 5|٥ نجوم من ٥|5 out of 5 stars')}">★★★★★</span><b aria-hidden="true">${q?'“':''}</b></div>${q?`<blockquote lang="${language}" dir="${language==='ar'?'rtl':'ltr'}">${q}</blockquote>`:`<strong>${T('Note Google|تقييم على Google|Google rating')}</strong>`}<small>${q?T('Extrait d’un avis Google|مقتطف من تقييم على Google|Google review excerpt'):T('Note sans commentaire|تقييم بدون تعليق|Rating without a comment')}</small></article>`).join('')}</div>
+ <div class="vTools"><div dir="ltr"><button aria-label="${T('Précédent|التالي|Previous')}">←</button><button></button><button aria-label="${T('Suivant|السابق|Next')}">→</button></div><a href="${maps}" target="_blank" rel="noopener noreferrer">${T('Voir les avis Google|عرض تقييمات Google|See Google reviews')} ↗</a><div aria-hidden="true"><i></i><i></i><i></i></div></div></section>`
+}
+function initReviews(){
+ clearInterval(reviewTimer)
+ const grid=$('.vCards')
+ if(!grid)return
+ const cards=[...grid.children],dots=document.querySelectorAll('.vTools i'),[left,pause,right]=document.querySelectorAll('.vTools button')
+ let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,pos=0,x
+ function rotate(by){
+  pos=(pos+by+cards.length)%cards.length
+  cards.forEach((_,i)=>{grid.append(cards[(pos+i)%cards.length]);dots[i].classList.toggle('current',pos===i)})
+  clearInterval(reviewTimer)
+  pause.textContent=playing?'Ⅱ':'▶'
+  pause.setAttribute('aria-label',playing?T('Pause|إيقاف مؤقت|Pause'):T('Lecture|تشغيل|Play'))
+  if(playing)reviewTimer=setInterval(()=>{if(!document.hidden&&!(matchMedia('(hover:hover)').matches&&grid.matches(':hover')))rotate(1)},5000)
+ }
+ const direction=lang===1?-1:1
+ left.onclick=()=>rotate(-direction)
+ right.onclick=()=>rotate(direction)
+ pause.onclick=()=>{playing=!playing;rotate(0)}
+ grid.ontouchstart=e=>x=e.touches[0].clientX
+ grid.ontouchend=e=>{let d=e.changedTouches[0].clientX-x;if(Math.abs(d)>45)rotate(d<0?direction:-direction)}
+ rotate(0)
 }
 let coverTimer
 function initCover(){
@@ -150,6 +176,7 @@ visite:()=>intro(pages.visite,'Rendez-vous, accès et questions fréquentes.|ا�
 contact:()=>contact()
 })[r]()
 initCover()
+initReviews()
 if(['accueil','centre','contact','visite'].includes(r))$('main').insertAdjacentHTML('beforeend',locationBlock())
 $('footer').innerHTML=footerInfo()+wa(true)+'<div class="mobile"><a class="link" href="'+tel+'">'+I('phone')+T('Urgences 7j/7|طوارئ ٧/٧|Emergency 7/7')+'</a>'+booking()+'</div>'
 
@@ -165,3 +192,4 @@ document.addEventListener('touchend',e=>{let t=e.changedTouches[0],dx=startX-t.c
 document.onkeydown=e=>{if(dlg.open&&dlg.querySelector('img')&&['ArrowLeft','ArrowRight'].includes(e.key))step(e.key==='ArrowLeft'?-1:1)}
 function pop(html){dlg.classList.remove("chat");dlg.innerHTML='<button class="round close" onclick="dlg.close()" aria-label="'+T('Fermer|إغلاق|Close')+'">'+I('x')+'</button>'+html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 render()
+
